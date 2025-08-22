@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WATCHZONE - Premium Watches</title>
+  <meta name="description" content="Explore premium smartwatches & analog watches from Apple, Samsung, Titan, Casio, Noise, boAt, Fire-Boltt and more at WATCHZONE." />
+  <style>
+    /* Google Fonts */
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+    body { background-color: #f5f5f7; color: #222; line-height: 1.6; overflow-x: hidden; }
+
+    header {
+      background: linear-gradient(90deg, #111 0%, #000 100%);
+      padding: 1rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      color: #fff; position: sticky; top: 0; z-index: 110;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.8);
+      gap: 12px;
+    }
+    header h1 { font-weight: 900; letter-spacing: 4px; font-size: 2rem; text-transform: uppercase; text-shadow: 0 0 10px #f8b400; }
+    nav { display: flex; gap: 1rem; align-items: center; flex: 1; }
+    nav a, nav button {
+      color: #fff; text-decoration: none; border: none; background: transparent; cursor: pointer;
+      font-weight: 700; font-size: 1rem; position: relative; padding: .3rem .4rem;
+    }
+    .nav-actions { display:flex; gap:10px; align-items:center; }
+    .btn-primary {
+      background:#f8b400; color:#111; padding:.45rem .8rem; border-radius:999px; border:2px solid #f8b400;
+      transition:.25s; font-weight:800; cursor:pointer;
+    }
+    .btn-primary:hover { background:#d39e00; color:#fff; }
+
+    .hero {
+      background: url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1470&q=80') center/cover no-repeat;
+      height: 58vh; display:flex; justify-content:center; align-items:center; color:#fff; text-align:center; padding:0 2rem; position:relative;
+    }
+    .hero::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.65) 10%, rgba(0,0,0,.85) 100%); }
+    .hero h2 { position:relative; z-index:1; font-size:3rem; letter-spacing:3px; text-transform:uppercase; text-shadow:0 0 16px rgba(0,0,0,.9); }
+
+    main { max-width: 1200px; margin: 2rem auto 6rem; padding: 0 2rem; }
+
+    .section-title { text-align:center; font-size:2.2rem; font-weight:900; margin: 1.5rem 0 1rem; letter-spacing:2px; text-transform:uppercase; }
+
+   .toolbar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .75rem;
+  margin: 1rem 0 1.2rem;
+}
+@media(min-width:820px){
+  .toolbar { grid-template-columns: 1.2fr .8fr .8fr .6fr; align-items: center; }
+}
+.toolbar input[type="search"], .toolbar select {
+  width: 100%; padding:.7rem .9rem; border-radius:12px; border:1.5px solid #ccc; font-size:.98rem;
+  outline:none; transition:border-color .25s, box-shadow .25s; background:#fff;
+}
+.toolbar input[type="search"]:focus, .toolbar select:focus { border-color:#f8b400; box-shadow:0 0 0 4px rgba(248,180,0,.15); }
+
+/* Gender filters: only keep 'All' button, no Men/Women */
+.gender-filters { display:flex; gap:8px; }
+.gender-filters button {
+  padding:.45rem .6rem; border-radius:20px; border:2px solid #111; background:#fff; font-weight:800; cursor:pointer;
+}
+.gender-filters button.active { background:#111; color:#f8b400; border-color:#f8b400; box-shadow:0 6px 18px rgba(211,158,0,.12); }
+
+.product-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.4rem; }
+.product-card {
+  position:relative; background: linear-gradient(145deg, #fff, #fafafa);
+  border-radius: 18px; box-shadow: 0 10px 26px rgba(0,0,0,0.12);
+  overflow: hidden; display:flex; flex-direction:column; transition: transform .25s, box-shadow .25s;
+}
+.product-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(248,180,0,.35); }
+.product-card img { width:100%; height:200px; object-fit:cover; }
+.product-info { padding: 1rem 1.1rem 1.2rem; display:flex; flex-direction:column; gap:.35rem; }
+.brand { font-weight:900; letter-spacing:.6px; }
+.model { color:#444; font-weight:600; }
+.price { color:#f8b400; font-weight:900; font-size:1.1rem; margin-top:.1rem; }
+.actions { margin-top:.5rem; display:flex; gap:.6rem; align-items:center; }
+
+/* Cart and Wishlist buttons styling */
+.btn { padding:.6rem .9rem; border:none; border-radius:999px; cursor:pointer; font-weight:800; transition:.2s; }
+.btn-cart { background:#f8b400; color:#111; box-shadow:0 4px 10px rgba(248,180,0,.45); }
+.btn-cart:hover { background:#d39e00; color:#fff; }
+
+/* Wishlist icon disabled */
+.heart { font-size:1.1rem; color:#f8b400; cursor:not-allowed; }
+
+/* Cart clear button disabled */
+.btn-clear { cursor:not-allowed; background:#ccc; color:#555; }
+
+.pill { position:absolute; top:10px; left:10px; background:#111; color:#f8b400; font-size:.72rem; padding:.25rem .5rem; border-radius:999px; font-weight:900; letter-spacing:.5px; }
+
+    /* heart icon */
+    .heart {
+      position:absolute; top:12px; right:12px; width:36px; height:36px; border-radius:50%;
+      display:grid; place-items:center; background:rgba(255,255,255,0.95); border:2px solid #fff; cursor:pointer; font-size:16px;
+      transition:transform .12s, background .12s, color .12s;
+      user-select:none;
+    }
+    .heart.active { background:#f8b400; border-color:#d39e00; color:#111; transform:scale(1.05); }
+
+    .pagination { display:flex; gap:.5rem; justify-content:center; align-items:center; margin:1.4rem 0 2.2rem; }
+    .pagination button { padding:.55rem .9rem; border-radius:10px; border:1px solid #ddd; background:#fff; cursor:pointer; font-weight:800; }
+    .pagination button.active { background:#111; color:#f8b400; border-color:#111; }
+    .pagination button:disabled { opacity:.5; cursor:not-allowed; }
+
+    .newsletter { margin: 2rem auto 0; max-width: 1200px; padding: 0 2rem 3rem; display:grid; gap:.8rem; justify-items:center; text-align:center; }
+    .newsletter .box { width:100%; background:#fff; border-radius:18px; padding:1.6rem; box-shadow:0 10px 26px rgba(0,0,0,.12); }
+    .newsletter .row { display:flex; gap:.6rem; width:100%; justify-content:center; }
+
+    /* Floating cart */
+    #floating-cart-btn {
+      position: fixed; bottom: 30px; right: 30px; background: #f8b400; color: #111;
+      border-radius: 50%; width: 65px; height: 65px; box-shadow: 0 6px 20px rgba(248,180,0,0.8);
+      cursor: pointer; display: flex; justify-content: center; align-items: center;
+      font-size: 28px; font-weight: 900; transition: background .3s, transform .2s; z-index: 1050; user-select: none;
+    }
+    #floating-cart-btn:hover { background: #d39e00; transform: scale(1.1); }
+    #floating-cart-btn::after {
+      content: attr(data-count); position: absolute; top: 6px; right: 8px; background: #111; color: #f8b400;
+      font-size: 12px; font-weight: 900; padding: 2px 6px; border-radius: 12px; box-shadow: 0 0 6px #d39e00;
+      user-select: none; display: none; min-width: 20px; text-align: center;
+    }
+    #floating-cart-btn[data-count]:not([data-count="0"])::after { display:block; }
+
+    /* Side panels */
+    .side-panel { position: fixed; top: 0; right: -420px; width: 380px; height: 100vh; background: #fff; box-shadow:-6px 0 30px rgba(0,0,0,.25); transition:right .32s; z-index:1200; padding:18px; display:flex; flex-direction:column; }
+    .side-panel.open { right: 0; }
+    .side-panel h3 { text-align:center; margin-bottom:8px; color:#222; font-weight:900; }
+    .panel-list { list-style:none; padding-left:0; flex:1; overflow:auto; border-top:1px solid #eee; border-bottom:1px solid #eee; margin-bottom:12px; }
+    .panel-list li { display:flex; align-items:center; justify-content:space-between; padding:10px 6px; border-bottom:1px solid #f2f2f2; }
+    .panel-actions { display:flex; gap:8px; justify-content:center; padding-top:6px; }
+
+    /* toast top-right */
+    .toast {
+      position: fixed; top: 14px; right: 14px; background: #111; color: #f8b400; padding: .6rem .9rem; border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25); opacity: 0; transform: translateY(-8px); transition: opacity .22s, transform .22s; z-index:1400; font-weight:900;
+      pointer-events:none;
+    }
+    .toast.show { opacity:1; transform: translateY(0); pointer-events:auto; }
+
+    /* login modal */
+    #login-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); justify-content: center; align-items: center; z-index: 1300; }
+    #login-modal .modal-content { background: #fff; border-radius: 10px; padding: 1.6rem; max-width: 340px; width: 90%; position: relative; box-shadow: 0 6px 18px rgba(0,0,0,0.2); }
+    #login-modal h3 { text-align: center; margin-bottom: 1rem; color: #222; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
+    #login-modal input { width: 100%; padding: 0.7rem; margin-bottom: 1rem; border-radius: 8px; border: 1.5px solid #ccc; font-size: 1rem; }
+    #login-modal button.login-btn { background: #000; color: #f8b400; border: none; padding: 0.8rem; width: 100%; border-radius: 8px; font-weight: 900; cursor: pointer; }
+    #login-modal button.login-btn:hover { background:#f8b400; color:#000; }
+    #login-modal button.close-btn { position: absolute; top: 10px; right: 12px; background: none; border: none; font-size: 1.6rem; font-weight: 700; cursor: pointer; color: #444; }
+
+    /* fly animation */
+    .fly { position: fixed; width: 40px; height: 40px; object-fit: cover; border-radius: 8px; pointer-events:none; z-index: 2000; transition: transform .7s cubic-bezier(.2,.8,.2,1), opacity .7s; }
+
+    footer { text-align:center; padding: 1.5rem; color:#555; }
+
+    @media(max-width:700px){ .hero h2{ font-size:2.2rem } .toolbar { grid-template-columns: 1fr; } .gender-filters { justify-content:flex-start; } .panel-list li { font-size:.9rem } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>WATCHZONE</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#catalog">Catalog</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions" id="nav-actions">
+      <button id="wishlist-toggle" class="btn-primary" onclick="toggleWishlistPanel()">♡ Wishlist</button>
+      <button id="float-cart" class="btn-primary" onclick="toggleCart()">🛒 Cart <span id="small-cart-count" style="margin-left:8px;font-weight:900"></span></button>
+      <div id="profile-area"><button class="btn-primary" onclick="openLoginModal()">Login</button></div>
+    </div>
+  </header>
+
+  <section class="hero"><h2>Premium Smart & Analog Watches</h2></section>
+
+  <main>
+    <h2 class="section-title" id="catalog">Our Collection</h2>
+
+    <!-- Toolbar: Search + gender + Category + Sort + Brand -->
+    <div class="toolbar">
+      <div style="display:flex;gap:8px;flex-direction:column">
+        <input id="search" type="search" placeholder="Search by brand or model…" aria-label="Search products" />
+        <div class="gender-filters" id="gender-filters">
+          <button class="active" onclick="setGender('all', this)">All</button>
+          <button onclick="setGender('men', this)">Men</button>
+          <button onclick="setGender('women', this)">Women</button>
+        </div>
+      </div>
+
+      <select id="category" aria-label="Category">
+        <option value="all">All Categories</option>
+        <option value="Smart">Smart</option>
+        <option value="Analog">Analog</option>
+        <option value="Digital">Digital</option>
+        <option value="Sports">Sports</option>
+        <option value="Luxury">Luxury</option>
+      </select>
+
+      <select id="sort" aria-label="Sort">
+        <option value="default">Sort by</option>
+        <option value="lth">Price: Low → High</option>
+        <option value="htl">Price: High → Low</option>
+      </select>
+
+      <select id="brand" aria-label="Brand"><option value="all">All Brands</option></select>
+    </div>
+
+    <div class="product-grid" id="product-list" aria-live="polite"></div>
+
+    <div class="pagination" id="pagination"></div>
+  </main>
+
+  <section class="newsletter" id="contact">
+    <div class="box">
+      <h2 class="section-title" style="margin:0;">Stay Updated</h2>
+      <p>Get new arrivals & offers from Apple, Samsung, Titan, Noise, boAt & more.</p>
+      <div class="row">
+        <input id="newsletter-email" type="email" placeholder="Enter your email" />
+        <button class="btn-primary" onclick="subscribe()">Subscribe</button>
+      </div>
+      <small id="newsletter-msg" style="display:block;margin-top:.6rem;"></small>
+    </div>
+  </section>
+
+  <footer>&copy; 2025 WATCHZONE. Crafted for timeless elegance.</footer>
+
+  <!-- Floating cart (kept for UX) -->
+  <div id="floating-cart-btn" data-count="0" aria-label="Open Cart" title="View Cart" style="display:none;" onclick="toggleCart()">🛒</div>
+
+  <!-- Cart Panel -->
+  <aside id="side-cart" class="side-panel" aria-hidden="true">
+    <h3>Your Cart</h3>
+    <ul id="cart-items" class="panel-list" aria-live="polite"></ul>
+    <div class="panel-actions" style="flex-direction:column">
+      <div style="width:100%;text-align:right;font-weight:900;margin-bottom:8px">Total: ₹<span id="total-amount">0</span></div>
+      <div style="display:flex;gap:8px;justify-content:center;width:100%">
+        <button class="btn btn-cart" onclick="checkout()">Checkout</button>
+        <button class="btn btn-wish" onclick="clearCart()">Clear</button>
+      </div>
+      <button class="btn btn-wish" style="margin-top:10px" onclick="toggleCart()">Close</button>
+    </div>
+  </aside>
+
+  <!-- Wishlist Panel -->
+  <aside id="wishlist-panel" class="side-panel" aria-hidden="true">
+    <h3>Your Wishlist</h3>
+    <ul id="wishlist-list" class="panel-list" aria-live="polite"></ul>
+    <div class="panel-actions">
+      <button class="btn btn-cart" onclick="moveAllWishlistToCart()">Move All to Cart</button>
+      <button class="btn btn-wish" onclick="clearWishlist()">Clear</button>
+      <button class="btn btn-wish" onclick="toggleWishlistPanel()">Close</button>
+    </div>
+  </aside>
+
+  <!-- Toast (top-right) -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Login Modal -->
+  <div id="login-modal" onclick="if(event.target===this)closeLoginModal()">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <button class="close-btn" aria-label="Close Login Modal" onclick="closeLoginModal()">×</button>
+      <h3 id="loginTitle">Login</h3>
+      <input type="email" id="email" placeholder="Email" />
+      <input type="password" id="password" placeholder="Password" />
+      <div style="display:flex;gap:8px;margin-top:6px;justify-content:center">
+        <button class="btn btn-cart login-btn" onclick="performLogin()">Login</button>
+        <button class="btn btn-wish" onclick="closeLoginModal()">Cancel</button>
+      </div>
+      <div id="login-error" style="color:crimson;margin-top:.6rem;display:none;font-weight:800"></div>
+    </div>
+  </div>
+
+<script>
+/* ============================
+   PRODUCTS: many brands + female items
+   ============================ */
+const products = [
+  // Apple (3 models incl. female)
+  { id: 101, brand:'Apple', model:'Watch Series 9 45mm', category:'Smart', gender:'men', price:41990, img:'https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MXLJ3ref_VW_34FR+watch-case-42-aluminum-jetblack-nc-s10_VW_34FR+watch-face-42-aluminum-jetblack-s10_VW_34FR?wid=5120&hei=3280&bgc=fafafa&trim=1&fmt=p-jpg&qlt=80&.v=SmNOTU80TDhXckVBUGdaWWZTZVBXcDNqbENGcEFFTlJVaXJwL2VzdGxEMU9NU1VZS1dIdzdkNjZzejNRdFdUZzBnRnJNVU50TjZtbUN3ZjYvVksrL1FtTHNhRmRKQkE2OXJHRVEvRTFWdXVoSHlqYUY2YWdsek45M29HTWxyVHhWNEM0ZHZzMzMzajJiOGZuamRiTE9rUVN3R3VxZWhYYXgwOHljYmZFMXBocmMyRTN3NCt6QkoxaUdRb0FBay9VYktGTHdENW9lYUFnak5pcy9ReEdDVGFYRW5lZTlQWUFSemFVTERGOFVXQ0pMTGI4QWxGbG1DY25rS1FILzcyQg' },
+  { id: 102, brand:'Apple', model:'Watch Series 9 41mm', category:'Smart', gender:'women', price:39990, img:'https://www.flashify.in/cdn/shop/files/71eyMLZwktL._SL1500.jpg?v=1735754876&width=800' },
+  { id: 103, brand:'Apple', model:'Watch SE (2nd Gen)', category:'Smart', gender:'women', price:27990, img:'https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MYJ33ref_VW_34FR+watch-case-40-aluminum-starlight-nc-se_VW_34FR+watch-face-40-aluminum-starlight-se_VW_34FR?wid=5120&hei=3280&bgc=fafafa&trim=1&fmt=p-jpg&qlt=80&.v=L1VPMlk5ZkpkOVFZR3Fud25vckh4RStGZUJWLzNFUFVydllxZFp0d1M4NktoaXQwYi9wRGFOV2FsZVA1S1dYc3U0MnNvUmFpbmpuWFJpcHZlcmRSWXdScEJ3QjIyVnl6dGRLV0ozWGQvU3RmSGlnNkpTM1NGVHN6YWcySEw0THd4cVNUNDJadDNVSmRncE9SalAvZ24wUVN3R3VxZWhYYXgwOHljYmZFMXBocmMyRTN3NCt6QkoxaUdRb0FBay9VYktGTHdENW9lYUFnak5pcy9ReEdDWjZJWmJ3OE4rRnJmNVg5NGQ1U2tPU0hpZXlIbUpZZFJvVExKQ2pQMlhkdg' },
+
+  // Samsung
+  { id: 201, brand:'Samsung', model:'Galaxy Watch6 44mm', category:'Smart', gender:'men', price:26999, img:'https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSx_ePPJGE5v8BGstgH49QqO4BFQDf80-htHjlqosXesnEsVM7Qzb6O3C3hqKaouRfa5WXTv3OcxGNGV6nGizzSDzF1auwprECgXu6S8STrBsthC49WhwWh' },
+  { id: 202, brand:'Samsung', model:'Galaxy Watch6 40mm', category:'Smart', gender:'women', price:24999, img:'https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTBjAjPc1xoRhuGdjLDfeWDIWBE2ZiLP7gwHhl-mF1Bl5y0-LMPvEn_j1-O6sWtA7M1fe3Q2qgHuCYG-AxdBQOJDvz3TkhO0xFBI3Mr1yRa81ZHNAbamNA2lL-0Wkxm&usqp=CAc' },
+  { id: 203, brand:'Samsung', model:'Galaxy Watch5 Pro', category:'Smart', gender:'women', price:33999, img:'https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcS-mAZUKiLkH-00T9Z_u0i0dfhqKlIxd3FQubVfER4DwJ0vn0z0T2Nzo3kfbliX8Y9Z30WQ7EFaz8caVYx7bugHwD9BDevCBacNEfq7CvVV-j9cDN-1Up7qW6l2DGPUOfGYKglSdOnSz5s&usqp=CAc' },
+
+  // Google
+  { id: 301, brand:'Google', model:'Pixel Watch', category:'Smart', gender:'women', price:32999, img:'data:image/webp;base64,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' },
+  { id: 302, brand:'Google', model:'Pixel Watch 2', category:'Smart', gender:'men', price:34999, img:'https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTWXiUrpSE2bFCWQsuF2PxaugGDmN2TFVZKa6kC2J3iGYhRdTacQksrj5hzBzyhR_FdRKjN93t9sGKp3WIbGssXWvWs3RIwgBXGAAKjrp0c8lwEIMoCB1vo3J9vaVTH&usqp=CAc' },
+
+  // Huawei
+  { id: 401, brand:'Huawei', model:'Watch GT 3', category:'Smart', gender:'men', price:18999, img:'https://m.media-amazon.com/images/I/51lqZM3W2-L._SX300_SY300_QL70_FMwebp_.jpg' },
+  { id: 402, brand:'Huawei', model:'Watch Fit', category:'Smart', gender:'women', price:7999, img:'https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRobKj1n768porbP7VEl30izRs54rb1xChRhl6lyacfWW_I_NpcFuCp-hr3gaTPziSuE8gHLHqQs09j29feyjZFFCTEEZz49PkIBOm7W7fUqNlmOY2iSRDdR8ID8P8H9qpEjGj_&usqp=CAc' },
+  { id: 403, brand:'Huawei', model:'Watch D', category:'Smart', gender:'women', price:24999, img:'https://m.media-amazon.com/images/I/412n-iHoquL._SX300_SY300_QL70_FMwebp_.jpg' },
+
+  // Xiaomi
+  { id: 501, brand:'Xiaomi', model:'Mi Watch Revolve', category:'Smart', gender:'men', price:8999, img:'https://m.media-amazon.com/images/I/315OcLQuIdL._SX300_SY300_QL70_FMwebp_.jpg' },
+  { id: 502, brand:'Xiaomi', model:'Redmi Watch 3', category:'Smart', gender:'women', price:5999, img:'https://m.media-amazon.com/images/I/41F5sxNc38L._SX300_SY300_QL70_FMwebp_.jpg' },
+  { id: 503, brand:'Xiaomi', model:'Mi Analog Hybrid (W)', category:'Analog', gender:'women', price:5499, img:'https://m.media-amazon.com/images/S/al-eu-726f4d26-7fdb/c16a0dc3-cda0-4c0b-ad7b-fd6122b20f26._CR0,0,1200,628_SX810_CB1169409_QL70_.png' },
+
+  // Zebronics
+  { id: 601, brand:'Zebronics', model:'Zeb-Fit 4220CH', category:'Smart', gender:'unisex', price:3499, img:'https://m.media-amazon.com/images/I/41YMVzQX-WS._SX300_SY300_QL70_FMwebp_.jpg' },
+  { id: 602, brand:'Zebronics', model:'Zeb-Fit990 (W)', category:'Smart', gender:'women', price:3999, img:'hhttps://m.media-amazon.com/images/I/41OfWJOO88L.jpg' },
+
+  // Portronics
+  { id: 701, brand:'Portronics', model:'Kronos Beta', category:'Smart', gender:'unisex', price:2799, img:'https://m.media-amazon.com/images/I/41Oo9TZgoEL._SX300_SY300_QL70_FMwebp_.jpg' },
+  { id: 702, brand:'Portronics', model:'Kronos X4 (W)', category:'Smart', gender:'women', price:3199, img:'https://m.media-amazon.com/images/I/41TMlwxBVTL._SX300_SY300_QL70_FMwebp_.jpg' },
+
+  // Amazfit
+  { id: 801, brand:'Amazfit', model:'GTS 4 Mini', category:'Smart', gender:'women', price:7499, img:'https://m.media-amazon.com/images/I/41OmofFCgjL._SX300_SY300_QL70_FMwebp_.jpg' },
+  { id: 802, brand:'Amazfit', model:'GTR 3', category:'Smart', gender:'men', price:12999, img:'https://m.media-amazon.com/images/I/41fR5VzhziL._SX300_SY300_QL70_FMwebp_.jpg' },
+  { id: 803, brand:'Amazfit', model:'Bip U Pro', category:'Smart', gender:'women', price:4499, img:'https://m.media-amazon.com/images/I/419uVt543HL._SX300_SY300_QL70_FMwebp_.jpg' },
+
+  // OnePlus
+  { id: 901, brand:'OnePlus', model:'OnePlus Watch', category:'Smart', gender:'men', price:12999, img:'https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSgn9NN_OON_eBB1vjfg1XwbSTb4zdtBpVY9OOg0Ndw7AHEwG0_pVS_TmLOmii3vkhfZVDt5O1Rm3hDAm1NQGJvn6aSRVSXOL75AHhfwQdG9sicrwZzq1-jfn6t' },
+  { id: 902, brand:'OnePlus', model:'Nord Watch (W)', category:'Smart', gender:'women', price:6999, img:'https://mayaelectronics.in/wp-content/uploads/2022/04/w301gb-android-ios-oneplus-original-imagfgmhfhdjxyue.jpg' },
+
+  // Realme
+  { id: 1001, brand:'Realme', model:'Realme Watch 3 Pro', category:'Smart', gender:'men', price:4999, img:'https://m.media-amazon.com/images/I/41ProsdDVaL._SX300_SY300_QL70_FMwebp_.jpg' },
+  { id: 1002, brand:'Realme', model:'Realme Watch S (W)', category:'Smart', gender:'women', price:5999, img:'https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQ9iNOLT3RVT7GiwMx9afE0N7AFVj4JpzrteRGzslEpbG8KtjthiwoxOCboDOG0Ey-eIf-jwnFerjN-EGSIkuetGLdm-O6yw3uOjCJpwJDh' },
+
+  // Oppo
+  { id: 1101, brand:'Oppo', model:'Oppo Watch 2', category:'Smart', gender:'unisex', price:14999, img:'https://m.media-amazon.com/images/I/81nOLSvEPnL._SX679_.jpg' },
+  { id: 1102, brand:'Oppo', model:'Oppo Watch Free (W)', category:'Smart', gender:'women', price:7999, img:'https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQESESD9JVD2URtI4M3uoHzSJIi0BlRMVAd_2xc7ghHh76deupkYcGEZq5tIMzbQutzJ6qZGbcYcSHF8TFAhOHxfGxoNCfGc9IYiHeBwWbqS2-wWXNtwbYNDw8' },
+
+  // Noise
+  { id: 1201, brand:'Noise', model:'ColorFit Pro 4', category:'Smart', gender:'men', price:3499, img:'https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQ52g1F1uYlMoitPMHpQLbs_cUs2G54PsK04wNfFa1JFkEXjX3-W-KqQgSeGhtFaN8Bt0-rEvbKGegGS5LEnRvP7EXdIi48kKYz3qeBfl5KU5jkASTRa4oljYRTJuiNl3rnAxN3pfDB3A&usqp=CAc' },
+  { id: 1202, brand:'Noise', model:'ColorFit Ultra 3 (W)', category:'Smart', gender:'women', price:6499, img:'https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSzaCVGeHfnycIjGd4Blxi5_NxMSGU30eLykodnWgr2yKP4CFTBoL5okMmtK0UoKed-Js8mJbuH2xGVY2ugxeSoDdG7SyLj3s3jRlVoNteCrq2RD-ARlRAfQxBr6pHWCy94Ekqs8kBc3g&usqp=CAc' },
+
+  // boAt
+  { id: 1301, brand:'boAt', model:'Wave Call', category:'Smart', gender:'unisex', price:2799, img:'https://www.boat-lifestyle.com/cdn/shop/products/WaveCall.1_1_800x.png?v=1685530109' },
+  { id: 1302, brand:'boAt', model:'Xtend Pro (W)', category:'Smart', gender:'women', price:3499, img:'https://m.media-amazon.com/images/I/41pfjyUPZLL._SX300_SY300_QL70_FMwebp_.jpg' },
+
+  // Fire-Boltt
+  { id: 1401, brand:'Fire-Boltt', model:'Ninja Call Pro', category:'Smart', gender:'men', price:2499, img:'https://m.media-amazon.com/images/I/41EI7G0ynmL._SX300_SY300_QL70_FMwebp_.jpg' },
+  { id: 1402, brand:'Fire-Boltt', model:'Visionary (W)', category:'Smart', gender:'women', price:2999, img:'https://m.media-amazon.com/images/I/41PSbzz8p9L._SX300_SY300_QL70_FMwebp_.jpg' },
+
+  // Titan / Fastrack / Sonata / Casio
+  { id: 1501, brand:'Titan', model:'Titan Edge (W)', category:'Luxury', gender:'women', price:13999, img:'https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQKEAkQ3dpie6v2THwOLu7Dp8pfxUD3UlY-zzUnDLi88gXVl_axNiZdRkd7giAxO9DurwY15ZSzPCOPiELS6XGmuh2_GAC7fkCIiFpOve68' },
+  { id: 1502, brand:'Titan', model:'Titan Automatic Classic', category:'Analog', gender:'men', price:10999, img:'https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRJQLTBwXePj3r3gz-hRTcddsB2HsTvnHZ1ty3dKTk34vfutp-G6YojjDx7ts2W5HFY0KISvKQ5Va6jvAb95vKnforUyX9QqT9cMaPki77k5LnOpiZTtC8Vlg&usqp=CAc' },
+  { id: 1503, brand:'Titan', model:'Titan Neo (W)', category:'Analog', gender:'women', price:8999, img:'https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcROHqW18qbpwy3epu5rmRu7T5WG1AtPt6uoEGXoiLhAUijhRQYCCza9FrF0ifMooyVmR8ajiOFDJ1g28h6FEUmtzy94kXztmuLipVVKkzVw96BDVmUp78h7lqo' },
+
+  { id: 1601, brand:'Fastrack', model:'Reflex Vox', category:'Smart', gender:'men', price:2495, img:'https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSVV2qe_wuV2ghCJ-BIyiwiE4vI4xMCgSZZ54aFODtG6EgG44-Qr-YI3NG4DjE6Nj1WHFub0ixwQfVKb8l4Cf2LWvelhCi-aCzyO8wHU-czPTO4kqDbN84Y' },
+  { id: 1602, brand:'Fastrack', model:'Trendies (W)', category:'Analog', gender:'women', price:1899, img:'https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcS7U1QbTHYkz8fGCybdmW1iosmA6fjI_YnIo5UNXenWJw1wBhQzpKANJ3nfbWEdDd5uqCqG4TBpXU_QhtyOqCYU3DmB1t2j343TnzqT_UIX' },
+
+  { id: 1701, brand:'Sonata', model:'Essentials (W)', category:'Analog', gender:'women', price:1199, img:'https://m.media-amazon.com/images/I/61XH3WbzBlL.jpg' },
+  { id: 1702, brand:'Sonata', model:'Digital Sport', category:'Digital', gender:'men', price:899, img:'https://m.media-amazon.com/images/I/71pINsp8IRL.jpg' },
+
+  { id: 1801, brand:'Casio', model:'G-Shock GA-2100', category:'Sports', gender:'men', price:8995, img:'https://m.media-amazon.com/images/I/61E+kMgwUVL._SX679_.jpg' },
+  { id: 1802, brand:'Casio', model:'Vintage Digital (W)', category:'Digital', gender:'women', price:2995, img:'https://m.media-amazon.com/images/I/61A1tNlsKLL.jpg' }
+];
+
+/* ============================
+   STATE (single) + persistence helpers
+   ============================ */
+let state = {
+  search: '',
+  gender: 'all',
+  category: 'all',
+  sort: 'default',
+  brand: 'all',
+  page: 1,
+  perPage: 8,
+  wishlist: [],   // array of ids
+  cart: {},       // id -> qty
+  user: null
+};
+
+function persist(){
+  try { localStorage.setItem('watchzone_wishlist', JSON.stringify(state.wishlist || [])); }catch(e){}
+  try { localStorage.setItem('watchzone_cart', JSON.stringify(state.cart || {})); }catch(e){}
+  try { localStorage.setItem('watchzone_user', JSON.stringify(state.user || null)); }catch(e){}
+}
+
+/* ============================
+   Utility helpers
+   ============================ */
+function money(n){ return Number(n).toLocaleString('en-IN'); }
+function showToast(msg, t = 2200){
+  const tt = document.getElementById('toast');
+  tt.textContent = msg;
+  tt.classList.add('show');
+  clearTimeout(tt._t);
+  tt._t = setTimeout(()=> tt.classList.remove('show'), t);
+}
+function nameFromEmail(email){
+  if(!email) return '';
+  const first = email.split('@')[0] || email;
+  return first.replace(/[._-]+/g,' ').split(' ').map(s=> s? s.charAt(0).toUpperCase()+s.slice(1):'').join(' ');
+}
+
+/* ============================
+   DOM refs
+   ============================ */
+const productListEl = document.getElementById('product-list');
+const paginationEl = document.getElementById('pagination');
+const searchEl = document.getElementById('search');
+const categoryEl = document.getElementById('category');
+const sortEl = document.getElementById('sort');
+const brandEl = document.getElementById('brand');
+const cartBtn = document.getElementById('float-cart');
+const sideCart = document.getElementById('side-cart');
+const cartItemsContainer = document.getElementById('cart-items');
+const totalAmountEl = document.getElementById('total-amount');
+const wishlistPanel = document.getElementById('wishlist-panel');
+const wishlistListEl = document.getElementById('wishlist-list');
+const profileArea = document.getElementById('profile-area');
+const wishlistToggleBtn = document.getElementById('wishlist-toggle');
+const smallCartCount = document.getElementById('small-cart-count');
+
+/* ============================
+   INIT: load from localStorage and populate brand select
+   ============================ */
+function init(){
+  // load persisted
+  try { state.wishlist = JSON.parse(localStorage.getItem('watchzone_wishlist') || '[]'); } catch(e){ state.wishlist = []; }
+  try { state.cart = JSON.parse(localStorage.getItem('watchzone_cart') || '{}'); } catch(e){ state.cart = {}; }
+  try { state.user = JSON.parse(localStorage.getItem('watchzone_user') || 'null'); } catch(e){ state.user = null; }
+
+  // populate brand select
+  const brands = Array.from(new Set(products.map(p=>p.brand))).sort();
+  brands.forEach(b=>{
+    const o = document.createElement('option'); o.value=b; o.textContent=b; brandEl.appendChild(o);
+  });
+
+  // wire up UI events
+  searchEl.addEventListener('input', e=>{ state.search = e.target.value; state.page = 1; render(); });
+  categoryEl.addEventListener('change', e=>{ state.category = e.target.value; state.page = 1; render(); });
+  sortEl.addEventListener('change', e=>{ state.sort = e.target.value; state.page = 1; render(); });
+  brandEl.addEventListener('change', e=>{ state.brand = e.target.value; state.page = 1; render(); });
+
+  renderProfile();
+  render();
+  updateCartUI();
+}
+
+/* ============================
+   Gender filter (buttons)
+   ============================ */
+function setGender(g, btn){
+  // toggle active class
+  document.querySelectorAll('#gender-filters button').forEach(x=>x.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  state.gender = g;
+  state.page = 1;
+  render();
+}
+
+/* ============================
+   Filtering + sorting + pagination
+   ============================ */
+function filteredList(){
+  let list = products.slice();
+
+  // search
+  if (state.search && state.search.trim()){
+    const s = state.search.trim().toLowerCase();
+    list = list.filter(p => p.brand.toLowerCase().includes(s) || p.model.toLowerCase().includes(s));
+  }
+
+  // gender
+  if (state.gender && state.gender !== 'all'){
+    list = list.filter(p => p.gender === state.gender || p.gender === 'unisex');
+  }
+
+  // category
+  if (state.category && state.category !== 'all'){
+    list = list.filter(p => p.category === state.category);
+  }
+
+  // brand
+  if (state.brand && state.brand !== 'all'){
+    list = list.filter(p => p.brand === state.brand);
+  }
+
+  // sort
+  if (state.sort === 'lth') list.sort((a,b)=> a.price - b.price);
+  else if (state.sort === 'htl') list.sort((a,b)=> b.price - a.price);
+
+  return list;
+}
+
+function render(){
+  const list = filteredList();
+  const totalPages = Math.max(1, Math.ceil(list.length / state.perPage));
+  if (state.page > totalPages) state.page = totalPages;
+  const start = (state.page - 1) * state.perPage;
+  const pageItems = list.slice(start, start + state.perPage);
+
+  productListEl.innerHTML = '';
+  pageItems.forEach(p=>{
+    const card = document.createElement('div'); card.className = 'product-card';
+    const heartActive = state.wishlist.includes(p.id) ? 'active' : '';
+    card.innerHTML = `
+      <span class="pill">${p.category}</span>
+      <div class="heart ${heartActive}" title="${state.wishlist.includes(p.id)?'Remove from wishlist':'Add to wishlist'}" onclick="toggleWishlist(event, ${p.id})">${state.wishlist.includes(p.id) ? '♥' : '♡'}</div>
+      <img src="${p.img}" alt="${escapeHTML(p.brand+' '+p.model)}" loading="lazy" />
+      <div class="product-info">
+        <div class="brand">${escapeHTML(p.brand)}</div>
+        <div class="model">${escapeHTML(p.model)}</div>
+        <div class="price">₹${money(p.price)}</div>
+        <div class="actions">
+          <button class="btn btn-cart" onclick="addToCart(${p.id}, this)">Add to Cart</button>
+          <div style="flex:1;text-align:right;font-weight:800;color:#666">${capitalize(p.gender)}</div>
+        </div>
+      </div>
+    `;
+    productListEl.appendChild(card);
+  });
+
+  // pagination (compact window)
+  paginationEl.innerHTML = '';
+  const prev = document.createElement('button'); prev.textContent='Prev'; prev.disabled = state.page === 1; prev.onclick = ()=>{ state.page--; render(); };
+  paginationEl.appendChild(prev);
+
+  const maxButtons = 7;
+  let startPage = Math.max(1, state.page - Math.floor(maxButtons/2));
+  let endPage = Math.min(totalPages, startPage + maxButtons - 1);
+  if (endPage - startPage + 1 < maxButtons) startPage = Math.max(1, endPage - maxButtons + 1);
+
+  for (let i=startPage;i<=endPage;i++){
+    const b = document.createElement('button'); b.textContent = i; if (i===state.page) b.className='active';
+    b.onclick = ()=>{ state.page = i; render(); };
+    paginationEl.appendChild(b);
+  }
+
+  const next = document.createElement('button'); next.textContent='Next'; next.disabled = state.page === totalPages; next.onclick = ()=>{ state.page++; render(); };
+  paginationEl.appendChild(next);
+
+  renderWishlistPanel();
+  updateCartUI();
+}
+
+/* small util */
+function escapeHTML(s){ return (''+s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function capitalize(s){ if(!s) return ''; if (s==='unisex') return 'Unisex'; return s.charAt(0).toUpperCase()+s.slice(1); }
+
+/* ============================
+   WISHLIST: heart-only on card; panel to view -> move to cart / remove
+   ============================ */
+function toggleWishlist(evt, id){
+  evt.stopPropagation();
+  const idx = state.wishlist.indexOf(id);
+  if (idx === -1) {
+    state.wishlist.push(id);
+    showToast('Added to wishlist');
+  } else {
+    state.wishlist.splice(idx, 1);
+    showToast('Removed from wishlist');
+  }
+  persist();
+  render(); // updates hearts
+}
+
+function renderWishlistPanel(){
+  wishlistListEl.innerHTML = '';
+  if (!state.wishlist.length){
+    wishlistListEl.innerHTML = '<li>Your wishlist is empty.</li>';
+    return;
+  }
+  state.wishlist.forEach(id=>{
+    const p = products.find(x=>x.id === id);
+    if (!p) return;
+    const li = document.createElement('li');
+    li.innerHTML = `
+      <div style="flex:1">
+        <div style="font-weight:900">${escapeHTML(p.brand)}</div>
+        <div style="color:#666">${escapeHTML(p.model)}</div>
+      </div>
+      <div style="min-width:110px;text-align:right">
+        ₹${money(p.price)}
+        <div style="display:flex;gap:6px;justify-content:flex-end;margin-top:6px">
+          <button class="btn btn-cart" onclick="moveToCartFromWishlist(${id})">Move</button>
+          <button class="btn btn-wish" onclick="removeFromWishlist(${id})">Remove</button>
+        </div>
+      </div>
+    `;
+    wishlistListEl.appendChild(li);
+  });
+}
+
+function toggleWishlistPanel(){
+  const open = wishlistPanel.classList.toggle('open');
+  wishlistPanel.setAttribute('aria-hidden', !open);
+  if (open) renderWishlistPanel();
+}
+
+function removeFromWishlist(id){
+  state.wishlist = state.wishlist.filter(x=>x!==id);
+  persist();
+  render();
+  renderWishlistPanel();
+  showToast('Removed from wishlist');
+}
+
+function clearWishlist(){
+  if (!confirm('Clear wishlist?')) return;
+  state.wishlist = [];
+  persist();
+  render();
+  renderWishlistPanel();
+  showToast('Wishlist cleared');
+}
+
+function moveToCartFromWishlist(id){
+  addToCart(id);
+  removeFromWishlist(id);
+  showToast('Moved to cart');
+}
+
+function moveAllWishlistToCart(){
+  state.wishlist.slice().forEach(id=>{ addToCart(id); });
+  state.wishlist = [];
+  persist();
+  render();
+  renderWishlistPanel();
+  showToast('All moved to cart');
+}
+
+/* ============================
+   CART functions (store qty keyed by id)
+   ============================ */
+function addToCart(id, triggerBtn){
+  const product = products.find(p=> p.id === id);
+  if (!product) return;
+  if (!state.cart[id]) state.cart[id] = 0;
+  state.cart[id] += 1;
+  persist();
+  updateCartUI();
+  openCart();
+
+  // fly animation (if triggerBtn present)
+  try {
+    if (triggerBtn){
+      const card = triggerBtn.closest('.product-card');
+      const img = card.querySelector('img');
+      const rect = img.getBoundingClientRect();
+      const clone = img.cloneNode(true);
+      clone.className = 'fly';
+      clone.style.left = rect.left + 'px';
+      clone.style.top = rect.top + 'px';
+      clone.style.width = rect.width + 'px';
+      clone.style.height = rect.height + 'px';
+      document.body.appendChild(clone);
+      const cartRect = cartBtn.getBoundingClientRect();
+      requestAnimationFrame(()=>{
+        clone.style.transform = `translate(${cartRect.left - rect.left}px, ${cartRect.top - rect.top}px) scale(.15)`;
+        clone.style.opacity = '.1';
+      });
+      setTimeout(()=> clone.remove(), 750);
+    }
+  } catch(e){}
+}
+
+function updateCartUI(){
+  // set small cart count
+  const totalQty = Object.values(state.cart).reduce((s,q)=> s + q, 0);
+  smallCartCount.textContent = totalQty || '';
+  cartBtn.setAttribute('data-count', totalQty);
+
+  cartItemsContainer.innerHTML = '';
+  if (totalQty === 0){
+    cartItemsContainer.innerHTML = '<li>Your cart is empty.</li>';
+    totalAmountEl.textContent = '0';
+    return;
+  }
+
+  let total = 0;
+  Object.keys(state.cart).forEach(key=>{
+    const id = Number(key);
+    const qty = state.cart[key];
+    const p = products.find(x=> x.id === id);
+    if (!p) return;
+    total += p.price * qty;
+    const li = document.createElement('li');
+    li.innerHTML = `
+      <div style="flex:1">
+        <div style="font-weight:900">${escapeHTML(p.brand)}</div>
+        <div style="color:#666">${escapeHTML(p.model)}</div>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button onclick="changeQty(${id}, -1)">−</button>
+        <div style="width:28px;text-align:center">${qty}</div>
+        <button onclick="changeQty(${id}, 1)">+</button>
+      </div>
+      <div style="min-width:110px;text-align:right">₹${money(p.price * qty)}</div>
+    `;
+    cartItemsContainer.appendChild(li);
+  });
+
+  totalAmountEl.textContent = total.toLocaleString();
+}
+
+function changeQty(id, delta){
+  if (!state.cart[id]) return;
+  state.cart[id] += delta;
+  if (state.cart[id] <= 0) delete state.cart[id];
+  persist();
+  updateCartUI();
+}
+
+function toggleCart(){
+  sideCart.classList.toggle('open');
+  sideCart.setAttribute('aria-hidden', !sideCart.classList.contains('open'));
+  if (sideCart.classList.contains('open')) updateCartUI();
+}
+function openCart(){ sideCart.classList.add('open'); sideCart.setAttribute('aria-hidden', 'false'); }
+
+/* ============================
+   Newsletter subscribe (top-right toast)
+   ============================ */
+function subscribe(){
+  const el = document.getElementById('newsletter-email');
+  const msgEl = document.getElementById('newsletter-msg');
+  const val = el.value.trim();
+  if (!val){ msgEl.textContent = 'Please enter your email.'; msgEl.style.color = 'crimson'; return; }
+  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+  if (!ok){ msgEl.textContent = 'Please enter a valid email.'; msgEl.style.color = 'crimson'; return; }
+  el.value = '';
+  msgEl.textContent = '';
+  showToast('Subscribe Successful');
+}
+
+/* ============================
+   Login: accepts any valid email. On login show "Login Successful" and profile name (before @)
+   ============================ */
+function openLoginModal(){ document.getElementById('login-modal').style.display = 'flex'; document.getElementById('login-error').style.display = 'none'; document.getElementById('email').focus(); }
+function closeLoginModal(){ document.getElementById('login-modal').style.display = 'none'; }
+function performLogin(){
+  const email = document.getElementById('email').value.trim();
+  const pass = document.getElementById('password').value.trim();
+  const err = document.getElementById('login-error');
+  err.style.display = 'none';
+  if (!email || !pass){ err.textContent = 'Please enter both email and password.'; err.style.display='block'; return; }
+  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if (!ok){ err.textContent = 'Please enter a valid email address.'; err.style.display='block'; return; }
+  state.user = { email: email, name: nameFromEmail(email) || email.split('@')[0] };
+  persist();
+  renderProfile();
+  closeLoginModal();
+  showToast('Login Successful', 1600);
+}
+
+/* render profile area */
+function renderProfile(){
+  profileArea.innerHTML = '';
+  if (!state.user){
+    const btn = document.createElement('button'); btn.className = 'btn-primary'; btn.textContent = 'Login'; btn.onclick = openLoginModal;
+    profileArea.appendChild(btn);
+    return;
+  }
+  const chip = document.createElement('div');
+  chip.style.display = 'flex'; chip.style.alignItems = 'center'; chip.style.gap = '8px';
+  const avatar = document.createElement('div');
+  avatar.textContent = (state.user.name.charAt(0) || 'U');
+  avatar.style.width = '36px'; avatar.style.height = '36px'; avatar.style.borderRadius = '50%';
+  avatar.style.background = '#f8b400'; avatar.style.color = '#111'; avatar.style.display = 'grid'; avatar.style.placeItems = 'center'; avatar.style.fontWeight = '900';
+  const name = document.createElement('div'); name.style.color = '#fff'; name.style.fontWeight = '900'; name.textContent = state.user.name;
+  const menuBtn = document.createElement('button'); menuBtn.textContent = '▾'; menuBtn.style.background='transparent'; menuBtn.style.border='none'; menuBtn.style.color='#fff'; menuBtn.style.cursor='pointer';
+  const dd = document.createElement('div'); dd.style.position='relative';
+  const menu = document.createElement('div'); menu.style.position='absolute'; menu.style.right='0'; menu.style.top='36px'; menu.style.background='#fff'; menu.style.borderRadius='8px'; menu.style.boxShadow='0 10px 20px rgba(0,0,0,.15)'; menu.style.overflow='hidden'; menu.style.display='none'; menu.style.minWidth='160px';
+  menu.innerHTML = `<div style="padding:10px;font-weight:800">${escapeHTML(state.user.email)}</div>
+    <div style="display:flex;gap:6px;padding:10px">
+      <button style="flex:1" class="btn btn-wish" onclick="logout()">Logout</button>
+      <button style="flex:1" class="btn btn-cart" onclick="openProfile()">Profile</button>
+    </div>`;
+  dd.appendChild(menuBtn); dd.appendChild(menu);
+  menuBtn.onclick = ()=> menu.style.display = menu.style.display === 'none' ? 'block' : 'none';
+  chip.appendChild(avatar); chip.appendChild(name); chip.appendChild(dd);
+  profileArea.appendChild(chip);
+}
+
+/* dummy profile actions */
+function openProfile(){ showToast('Profile (demo)'); }
+function logout(){ state.user = null; persist(); renderProfile(); showToast('Logged out'); }
+
+/* ============================
+   Checkout demo & init
+   ============================ */
+function checkout(){ showToast('Checkout is demo-only'); }
+
+function initPage(){
+  init(); // load storage / populate brand
+  // ensure gender buttons default active set (already default in markup)
+  // make sure small counts correct
+  updateCartUI();
+  render();
+}
+
+initPage();
+
+/* ============================
+   Helpers exposed (for debugging)
+   ============================ */
+window.toggleWishlistPanel = toggleWishlistPanel;
+window.toggleCart = toggleCart;
+window.addToCart = addToCart;
+window.toggleWishlist = function(e,id){ toggleWishlist(e,id); }; // used inline
+window.removeFromWishlist = removeFromWishlist;
+window.moveToCartFromWishlist = moveToCartFromWishlist;
+window.clearWishlist = clearWishlist;
+window.changeQty = changeQty;
+window.subscribe = subscribe;
+window.performLogin = performLogin;
+window.openLoginModal = openLoginModal;
+
+/* close panels on ESC */
+document.addEventListener('keydown', e=>{
+  if (e.key === 'Escape'){
+    if (sideCart.classList.contains('open')) sideCart.classList.remove('open');
+    if (wishlistPanel.classList.contains('open')) wishlistPanel.classList.remove('open');
+    const lm = document.getElementById('login-modal');
+    if (lm.style.display === 'flex') lm.style.display = 'none';
+  }
+});
+</script>
+</body>
+</html>
